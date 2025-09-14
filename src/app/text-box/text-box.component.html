@@ -1,0 +1,15 @@
+<div class="editor-container">
+  <textarea id="editor" [(ngModel)]="text" (mouseup)="captureSelection()"></textarea>
+
+  <!-- Custom menu -->
+  <div 
+    class="context-menu" 
+    *ngIf="showMenu" 
+    [style.top.px]="menuY" 
+    [style.left.px]="menuX"
+  >
+    <button (click)="transformSelection('upper')">UPPERCASE</button>
+    <button (click)="transformSelection('lower')">lowercase</button>
+    <button (click)="transformSelection('title')">Title Case</button>
+  </div>
+</div>
